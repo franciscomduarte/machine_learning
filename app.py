@@ -159,12 +159,6 @@ model_choice = st.sidebar.selectbox("Modelo (Regressor)", [
 outlier_remove = st.sidebar.checkbox("Remover outliers (IsolationForest)", value=True)
 contamination = st.sidebar.slider("Contaminação (IsolationForest)", 0.01, 0.2, 0.03, step=0.01)
 
-use_smote = False
-if IMBLEARN_AVAILABLE:
-    use_smote = st.sidebar.selectbox("SMOTE (aplicável para classificação) - ignorado para regressão", ["Não", "Sim"]) == "Sim"
-else:
-    st.sidebar.info("imblearn.SMOTE não disponível (instale imbalanced-learn para usar)")
-
 n_iter = st.sidebar.number_input("Nº iterações RandomizedSearchCV", min_value=5, max_value=200, value=20)
 
 metric_choice = st.sidebar.selectbox("Métrica de avaliação", ["R2", "RMSE", "MAE"]) 
@@ -527,10 +521,10 @@ if not df_risco.empty:
 else:
     st.info("Sem previsões válidas para análise de risco.")
 
-    st.subheader(" - Falha na Entrega (ML - Resíduo) - ")
-    st.markdown("""
-    Identifica cursos que apresentam resíduo muito negativo e nota real baixa, sugerindo falhas relevantes na entrega.
-    """)
+st.subheader(" - Falha na Entrega (ML - Resíduo) - ")
+st.markdown("""
+Identifica cursos que apresentam resíduo muito negativo e nota real baixa, sugerindo falhas relevantes na entrega.
+""")
 if not falha_entrega.empty:
     cols = ["curso", "tematica", "diretoria", TARGET_COL, "NPS_Previsto", "Residuo", "desvio_padrao", "respondentes", "quantidade_ofertada", "dt_inicio"]
     cols = [c for c in cols if c in falha_entrega.columns]
